@@ -30,8 +30,15 @@ pipeline {
             }
             steps {
                 sh '''
+                    # Save de image op infra010
+                    docker save sampleapp -o /tmp/sampleapp.tar
+
+                    # Kopieer naar dmz010
+                    scp -o StrictHostKeyChecking=no -i $SSH_PROD /tmp/sampleapp.tar ${PROD_USER}@${PROD_HOST}:/tmp/sampleapp.tar
+
+                    # Laad de image op dmz010 en start de container
                     ssh -o StrictHostKeyChecking=no -i $SSH_PROD ${PROD_USER}@${PROD_HOST} \
-                      "docker pull sample-app && \
+                      "docker load -i /tmp/sampleapp.tar && \
                        docker stop sampleapp || true && \
                        docker rm sampleapp || true && \
                        docker run -d --name sampleapp -p 8080:5050 sampleapp"
