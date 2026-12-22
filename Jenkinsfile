@@ -30,7 +30,7 @@ pipeline {
             }
             steps {
                 sh '''
-                    ssh -i $SSH_PROD ${PROD_USER}@${PROD_HOST} \
+                    ssh -o StrictHostKeyChecking=no -i $SSH_PROD ${PROD_USER}@${PROD_HOST} \
                       "docker pull sample-app && \
                        docker stop sampleapp || true && \
                        docker rm sampleapp || true && \
