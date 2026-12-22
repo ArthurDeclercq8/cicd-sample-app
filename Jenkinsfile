@@ -19,7 +19,7 @@ pipeline {
                 // Staging = Docker-omgeving op de buildserver zelf (infra010)
                 sh 'docker stop samplerunning || true'
                 sh 'docker rm samplerunning || true'
-                sh 'docker run -d --name samplerunning -p 5050:5050 sample-app:latest'
+                sh 'docker run -d --name samplerunning -p 5050:5050 sample-app'
             }
         }
 
@@ -31,10 +31,10 @@ pipeline {
             steps {
                 sh '''
                     ssh -i $SSH_PROD ${PROD_USER}@${PROD_HOST} \
-                      "docker pull sample-app:latest && \
+                      "docker pull sample-app && \
                        docker stop sampleapp || true && \
                        docker rm sampleapp || true && \
-                       docker run -d --name sampleapp -p 8080:5050 sample-app:latest"
+                       docker run -d --name sampleapp -p 8080:5050 sample-app"
                 '''
             }
         }
